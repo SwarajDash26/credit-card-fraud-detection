@@ -1,22 +1,18 @@
 [project]
 name = "fraud"
 version = "0.1.0"
-description = "US credit card fraud detection: transaction simulator, hybrid models, drift evaluation"
+description = "Credit card fraud detection on a synthetic US transaction dataset"
 requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "pandas",
     "pyarrow",
-    "pyyaml",
-    "requests",
     "scikit-learn",
     "lightgbm",
     "matplotlib",
-    "streamlit",
+    "openpyxl",
+    "reportlab",
 ]
-
-[project.optional-dependencies]
-explain = ["shap"]
 
 [build-system]
 requires = ["setuptools>=61"]

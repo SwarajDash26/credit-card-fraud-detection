@@ -1,0 +1,296 @@
+{
+  "split": {
+    "train": "2022-04-01..2024-06-30",
+    "validation": "2024-07-01..2024-12-31",
+    "train_rows": 800225,
+    "train_known_fraud": 2689,
+    "val_rows": 212948,
+    "val_fraud": 712
+  },
+  "tuning": [
+    {
+      "num_leaves": 15,
+      "min_child_samples": 100,
+      "trees": 133,
+      "val_auprc": 0.9197
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 100,
+      "trees": 128,
+      "val_auprc": 0.9216
+    },
+    {
+      "num_leaves": 31,
+      "min_child_samples": 400,
+      "trees": 88,
+      "val_auprc": 0.9229
+    },
+    {
+      "num_leaves": 63,
+      "min_child_samples": 200,
+      "trees": 97,
+      "val_auprc": 0.9223
+    }
+  ],
+  "chosen": {
+    "num_leaves": 31,
+    "min_child_samples": 400,
+    "trees": 88,
+    "val_auprc": 0.9229
+  },
+  "validation_comparison": {
+    "random_baseline": 0.0033,
+    "single_row_features": 0.4712,
+    "all_features": 0.9229
+  },
+  "learning_curve": [
+    {
+      "share_of_customers": 0.25,
+      "train_known_fraud": 720,
+      "val_auprc": 0.9075
+    },
+    {
+      "share_of_customers": 0.5,
+      "train_known_fraud": 1387,
+      "val_auprc": 0.9201
+    },
+    {
+      "share_of_customers": 0.75,
+      "train_known_fraud": 2062,
+      "val_auprc": 0.9309
+    },
+    {
+      "share_of_customers": 1.0,
+      "train_known_fraud": 2689,
+      "val_auprc": 0.9229
+    }
+  ],
+  "flag_rate_validation": [
+    {
+      "flag_rate": 0.001,
+      "precision": 1.0,
+      "recall": 0.3006,
+      "share_dollars_stopped": 0.4673,
+      "false_alarms": 0,
+      "net_benefit": 20485.48
+    },
+    {
+      "flag_rate": 0.002,
+      "precision": 0.9883,
+      "recall": 0.5927,
+      "share_dollars_stopped": 0.7218,
+      "false_alarms": 5,
+      "net_benefit": 31569.58
+    },
+    {
+      "flag_rate": 0.003,
+      "precision": 0.9266,
+      "recall": 0.8329,
+      "share_dollars_stopped": 0.8808,
+      "false_alarms": 47,
+      "net_benefit": 37908.17
+    },
+    {
+      "flag_rate": 0.005,
+      "precision": 0.6131,
+      "recall": 0.9171,
+      "share_dollars_stopped": 0.9476,
+      "false_alarms": 412,
+      "net_benefit": 35364.3
+    },
+    {
+      "flag_rate": 0.0075,
+      "precision": 0.4255,
+      "recall": 0.9551,
+      "share_dollars_stopped": 0.9772,
+      "false_alarms": 918,
+      "net_benefit": 29068.94
+    },
+    {
+      "flag_rate": 0.01,
+      "precision": 0.3249,
+      "recall": 0.9719,
+      "share_dollars_stopped": 0.9921,
+      "false_alarms": 1438,
+      "net_benefit": 21925.57
+    },
+    {
+      "flag_rate": 0.015,
+      "precision": 0.2182,
+      "recall": 0.9789,
+      "share_dollars_stopped": 0.994,
+      "false_alarms": 2498,
+      "net_benefit": 6109.36
+    },
+    {
+      "flag_rate": 0.02,
+      "precision": 0.1646,
+      "recall": 0.9846,
+      "share_dollars_stopped": 0.9949,
+      "false_alarms": 3559,
+      "net_benefit": -9769.59
+    }
+  ],
+  "flag_rate": 0.003,
+  "test_2025": {
+    "auprc": 0.9192,
+    "transactions": 417329,
+    "fraud_rows": 1471,
+    "flagged": 1253,
+    "true_flags": 1138,
+    "false_alarms": 115,
+    "precision": 0.9082202713487629,
+    "recall": 0.7736233854520734,
+    "fraud_dollars": 90703.2,
+    "fraud_dollars_stopped": 76954.97,
+    "share_dollars_stopped": 0.848426185625204,
+    "false_alarm_cost": 1725.0,
+    "net_benefit": 75229.97
+  },
+  "test_by_quarter": [
+    {
+      "quarter": "Q1",
+      "auprc": 0.922,
+      "transactions": 97629,
+      "fraud_rows": 379,
+      "flagged": 293,
+      "true_flags": 283,
+      "false_alarms": 10,
+      "precision": 0.9659,
+      "recall": 0.7467,
+      "fraud_dollars": 26447.44,
+      "fraud_dollars_stopped": 20686.07,
+      "share_dollars_stopped": 0.7822,
+      "false_alarm_cost": 150.0,
+      "net_benefit": 20536.07
+    },
+    {
+      "quarter": "Q2",
+      "auprc": 0.8883,
+      "transactions": 106301,
+      "fraud_rows": 287,
+      "flagged": 319,
+      "true_flags": 238,
+      "false_alarms": 81,
+      "precision": 0.7461,
+      "recall": 0.8293,
+      "fraud_dollars": 18741.31,
+      "fraud_dollars_stopped": 17528.53,
+      "share_dollars_stopped": 0.9353,
+      "false_alarm_cost": 1215.0,
+      "net_benefit": 16313.53
+    },
+    {
+      "quarter": "Q3",
+      "auprc": 0.9345,
+      "transactions": 104817,
+      "fraud_rows": 426,
+      "flagged": 315,
+      "true_flags": 308,
+      "false_alarms": 7,
+      "precision": 0.9778,
+      "recall": 0.723,
+      "fraud_dollars": 24998.36,
+      "fraud_dollars_stopped": 21117.91,
+      "share_dollars_stopped": 0.8448,
+      "false_alarm_cost": 105.0,
+      "net_benefit": 21012.91
+    },
+    {
+      "quarter": "Q4",
+      "auprc": 0.924,
+      "transactions": 108582,
+      "fraud_rows": 379,
+      "flagged": 326,
+      "true_flags": 309,
+      "false_alarms": 17,
+      "precision": 0.9479,
+      "recall": 0.8153,
+      "fraud_dollars": 20516.09,
+      "fraud_dollars_stopped": 17622.46,
+      "share_dollars_stopped": 0.859,
+      "false_alarm_cost": 255.0,
+      "net_benefit": 17367.46
+    }
+  ],
+  "test_by_type": [
+    {
+      "fraud_type": "online_stolen_number",
+      "fraud_rows": 399,
+      "row_recall": 0.807,
+      "attacks": 95,
+      "attacks_caught": 91,
+      "attack_catch_rate": 0.9579,
+      "ci_low": 0.8967,
+      "ci_high": 0.9835
+    },
+    {
+      "fraud_type": "card_testing",
+      "fraud_rows": 505,
+      "row_recall": 0.9624,
+      "attacks": 46,
+      "attacks_caught": 45,
+      "attack_catch_rate": 0.9783,
+      "ci_low": 0.8866,
+      "ci_high": 0.9962
+    },
+    {
+      "fraud_type": "lost_stolen",
+      "fraud_rows": 173,
+      "row_recall": 0.3815,
+      "attacks": 39,
+      "attacks_caught": 29,
+      "attack_catch_rate": 0.7436,
+      "ci_low": 0.5892,
+      "ci_high": 0.8543
+    },
+    {
+      "fraud_type": "counterfeit",
+      "fraud_rows": 147,
+      "row_recall": 0.619,
+      "attacks": 38,
+      "attacks_caught": 34,
+      "attack_catch_rate": 0.8947,
+      "ci_low": 0.7587,
+      "ci_high": 0.9583
+    },
+    {
+      "fraud_type": "wallet_provisioning",
+      "fraud_rows": 150,
+      "row_recall": 0.6067,
+      "attacks": 26,
+      "attacks_caught": 24,
+      "attack_catch_rate": 0.9231,
+      "ci_low": 0.7586,
+      "ci_high": 0.9786
+    },
+    {
+      "fraud_type": "account_takeover",
+      "fraud_rows": 97,
+      "row_recall": 0.8454,
+      "attacks": 21,
+      "attacks_caught": 21,
+      "attack_catch_rate": 1.0,
+      "ci_low": 0.8454,
+      "ci_high": 1.0
+    }
+  ],
+  "top_features_mean_abs_shap": {
+    "merchant_new": 0.2117,
+    "entry_mode": 0.1748,
+    "device_age_days": 0.1621,
+    "shipzip_n_customers": 0.1614,
+    "category": 0.1538,
+    "speed_kmh": 0.0845,
+    "dist_home_km": 0.0738,
+    "hour_share": 0.064,
+    "device_n_customers": 0.0534,
+    "days_since_profile_change": 0.053,
+    "mins_since_prev": 0.0514,
+    "n_txn_24h": 0.05,
+    "hour": 0.0456,
+    "ship_mismatch": 0.0395,
+    "amt_vs_max": 0.0342
+  }
+}

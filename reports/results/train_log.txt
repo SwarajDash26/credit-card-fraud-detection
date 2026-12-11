@@ -1,0 +1,40 @@
+train 800,225 rows, 2,689 known fraud; validation 212,948 rows, 712 fraud
+tuning
+{'num_leaves': 15, 'min_child_samples': 100} trees 133 val AUPRC 0.9197
+{'num_leaves': 31, 'min_child_samples': 100} trees 128 val AUPRC 0.9216
+{'num_leaves': 31, 'min_child_samples': 400} trees 88 val AUPRC 0.9229
+{'num_leaves': 63, 'min_child_samples': 200} trees 97 val AUPRC 0.9223
+single-row features only: 0.4712 all features: 0.9229
+learning curve {'share_of_customers': 0.25, 'train_known_fraud': 720, 'val_auprc': 0.9075}
+learning curve {'share_of_customers': 0.5, 'train_known_fraud': 1387, 'val_auprc': 0.9201}
+learning curve {'share_of_customers': 0.75, 'train_known_fraud': 2062, 'val_auprc': 0.9309}
+learning curve {'share_of_customers': 1.0, 'train_known_fraud': 2689, 'val_auprc': 0.9229}
+ flag_rate  precision  recall  share_dollars_stopped  false_alarms  net_benefit
+     0.001      1.000   0.301                  0.467             0     20485.48
+     0.002      0.988   0.593                  0.722             5     31569.58
+     0.003      0.927   0.833                  0.881            47     37908.17
+     0.005      0.613   0.917                  0.948           412     35364.30
+     0.008      0.426   0.955                  0.977           918     29068.94
+     0.010      0.325   0.972                  0.992          1438     21925.57
+     0.015      0.218   0.979                  0.994          2498      6109.36
+     0.020      0.165   0.985                  0.995          3559     -9769.59
+flag rate: 0.003
+walk-forward 2025
+Q1: trained on 1,013,173 rows / 3,292 known fraud, scored 97,629 rows
+Q2: trained on 1,110,802 rows / 3,598 known fraud, scored 106,301 rows
+Q3: trained on 1,217,103 rows / 3,955 known fraud, scored 104,817 rows
+Q4: trained on 1,321,920 rows / 4,211 known fraud, scored 108,582 rows
+test 2025: AUPRC 0.919, precision 0.908, recall 0.774, dollars stopped 0.848
+quarter  auprc  transactions  fraud_rows  flagged  true_flags  false_alarms  precision  recall  fraud_dollars  fraud_dollars_stopped  share_dollars_stopped  false_alarm_cost  net_benefit
+     Q1  0.922         97629         379      293         283            10      0.966   0.747       26447.44               20686.07                  0.782             150.0     20536.07
+     Q2  0.888        106301         287      319         238            81      0.746   0.829       18741.31               17528.53                  0.935            1215.0     16313.53
+     Q3  0.934        104817         426      315         308             7      0.978   0.723       24998.36               21117.91                  0.845             105.0     21012.91
+     Q4  0.924        108582         379      326         309            17      0.948   0.815       20516.09               17622.46                  0.859             255.0     17367.46
+                      fraud_rows  row_recall  attacks  attacks_caught  attack_catch_rate  ci_low  ci_high
+fraud_type                                                                                               
+online_stolen_number         399       0.807       95              91              0.958   0.897    0.984
+card_testing                 505       0.962       46              45              0.978   0.887    0.996
+lost_stolen                  173       0.382       39              29              0.744   0.589    0.854
+counterfeit                  147       0.619       38              34              0.895   0.759    0.958
+wallet_provisioning          150       0.607       26              24              0.923   0.759    0.979
+account_takeover              97       0.845       21              21              1.000   0.845    1.000

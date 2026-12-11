@@ -1,0 +1,7 @@
+household_income,income_low,income_high,cash_share_pct,debit_share_pct,credit_share_pct,ach_share_pct,other_share_pct
+Less than $25000,0,24999,24,35,17,12,11
+$25000-$49999,25000,49999,20,38,23,11,8
+$50000-$74999,50000,74999,14,38,27,13,7
+$75000-$99999,75000,99999,13,34,29,15,8
+$100000-$149999,100000,149999,12,28,40,14,6
+More than $150000,150000,,9,18,51,14,7

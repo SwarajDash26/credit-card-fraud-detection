@@ -1,25 +1,16 @@
-"""Rules baseline, logistic regression baseline, LightGBM, Isolation Forest, the hybrid, and the decision policy."""
+# LightGBM fraud model
+import lightgbm as lgb
+
+LGB_BASE = dict(objective="binary", metric="average_precision", learning_rate=0.05,
+                subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,
+                n_jobs=-1, verbose=-1, random_state=0)
 
 
-def rules_baseline(features):
-    """E.g. flag > 5 purchases in 10 minutes, or online > $1,000 from a new device."""
-    raise NotImplementedError
-
-
-def train_logistic_regression(X, y):
-    raise NotImplementedError
-
-
-def train_lightgbm(X_train, y_train, X_val, y_val):
-    """Class weighting with scale_pos_weight; early stopping on validation AUPRC."""
-    raise NotImplementedError
-
-
-def train_isolation_forest(X):
-    """Unsupervised: trained without labels. Returns a model whose score is higher for more unusual rows."""
-    raise NotImplementedError
-
-
-def decide(fraud_score, anomaly_score, thresholds):
-    """DECLINE / REVIEW / APPROVE. Very unusual but low fraud score goes to REVIEW (the safety net)."""
-    raise NotImplementedError
+# With a validation set, stop early on validation AUPRC and return the best number of trees
+def train_lightgbm(X, y, params, n_estimators=2000, X_val=None, y_val=None):
+    model = lgb.LGBMClassifier(**LGB_BASE, **params, n_estimators=n_estimators)
+    if X_val is None:
+        model.fit(X, y)
+        return model, n_estimators
+    model.fit(X, y, eval_set=[(X_val, y_val)], callbacks=[lgb.early_stopping(100, verbose=False)])
+    return model, model.best_iteration_

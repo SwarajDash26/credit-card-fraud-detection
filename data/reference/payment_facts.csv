@@ -1,0 +1,17 @@
+metric,value,unit,year,source,location
+avg_credit_card_purchase_value,68,USD,2021,SDCPC 2021 report,page 14
+avg_debit_card_purchase_value,49,USD,2021,SDCPC 2021 report,page 14
+avg_cash_purchase_value,33,USD,2021,SDCPC 2021 report,page 14
+avg_purchase_value_all_instruments,65,USD,2021,SDCPC 2021 report,page 13
+purchases_per_consumer_per_month,28,count,2021,SDCPC 2021 report,page 13
+bill_payments_per_consumer_per_month,8,count,2021,SDCPC 2021 report,page 13
+credit_share_of_purchases_by_number,34,pct,2021,SDCPC 2021 report,page 13
+credit_share_of_purchases_by_value,35,pct,2021,SDCPC 2021 report,page 13
+consumers_holding_credit_card,76,pct,2021,SDCPC 2021 report,page 7
+consumers_reporting_credit_card_theft_or_fraud,11,pct,2021,SDCPC 2021 report,page 18
+non_bill_payments_in_person,77,pct,2024,2025 Diary findings,page 6
+mobile_phone_share_of_all_payments,23,pct,2024,2025 Diary findings,page 3
+mobile_phone_share_of_in_person_non_bill_payments,11,pct,2024,2025 Diary findings,page 3
+mobile_phone_share_of_remote_payments,45,pct,2024,2025 Diary findings,page 3
+in_person_payments_at_grocery_restaurant_gas_general_per_month,25,count,2024,2025 Diary findings,page 9
+in_person_payments_at_grocery_restaurant_gas_general_per_month,22,count,2019,2025 Diary findings,page 9
